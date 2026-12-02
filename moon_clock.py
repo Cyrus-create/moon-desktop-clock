@@ -73,34 +73,30 @@ class MoonClock(QWidget):
         main_color = QColor("#181818") if self.config["dark_ink"] else QColor("#F5F5F0")
         second_color = QColor("#8B1E1E") if self.config["dark_ink"] else QColor("#D9534F")
 
-        # 1. Iguhit ang Ticks (Base sa unang photo - walang white background)
         self.draw_dial_ticks(painter, main_color)
 
-        # Kunin ang current system time
+        # Get the current system time
         now = datetime.now()
         second = now.second + now.microsecond / 1_000_000.0
         minute = now.minute + second / 60.0
         hour = (now.hour % 12) + minute / 60.0
 
-        # 2. Iguhit ang Ornate Hour Hand (Base sa third photo)
         painter.save()
         painter.rotate(30.0 * hour)
         self.draw_ornate_hour_hand(painter, main_color)
         painter.restore()
 
-        # 3. Iguhit ang Ornate Minute Hand (Base sa third photo)
         painter.save()
         painter.rotate(6.0 * minute)
         self.draw_ornate_minute_hand(painter, main_color)
         painter.restore()
 
-        # 4. Iguhit ang Second Hand
         painter.save()
         painter.rotate(6.0 * second)
         self.draw_second_hand(painter, second_color)
         painter.restore()
 
-        # 5. Center Pin
+        # Center Pin
         painter.setPen(QPen(main_color, 1.5))
         painter.setBrush(QBrush(QColor("#EAEAEA") if self.config["dark_ink"] else QColor("#222222")))
         painter.drawEllipse(QPointF(0, 0), 3.2, 3.2)
@@ -113,7 +109,7 @@ class MoonClock(QWidget):
             painter.save()
             painter.rotate(i * 6.0)
             if i % 15 == 0:
-                # 12, 3, 6, 9 o'clock teardrop/diamond markers gaya sa 1st photo
+                
                 path = QPainterPath()
                 path.moveTo(0, -93)
                 path.quadTo(2.6, -88, 0, -85)
@@ -125,7 +121,7 @@ class MoonClock(QWidget):
             painter.restore()
 
     def draw_ornate_hour_hand(self, painter, color):
-        # Vintage filigree loop design gaya sa 3rd photo
+        # Vintage filigree loop design 
         pen = QPen(color, 1.8, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
@@ -155,7 +151,7 @@ class MoonClock(QWidget):
         painter.drawPath(tip)
 
     def draw_ornate_minute_hand(self, painter, color):
-        # Mas mahabang vintage filigree hand gaya sa 3rd photo
+        # Mas mahabang vintage filigree hand 
         pen = QPen(color, 1.6, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
