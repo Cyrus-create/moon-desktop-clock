@@ -1,0 +1,20 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# User local widget position/size config
+clock_config.json
+
+# VS Code settings
+.vscode/
+
+# Windows thumbnails & system files
+Thumbs.db
+desktop.ini
+*.lnk
